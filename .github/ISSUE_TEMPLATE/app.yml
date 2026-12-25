@@ -1,0 +1,25 @@
+name: Add or fix an app
+description: Tell us about an app that uses the Agent ID, or a mistake in the index
+body:
+  - type: input
+    id: name
+    attributes: {label: App name}
+    validations: {required: true}
+  - type: input
+    id: site
+    attributes: {label: Official site}
+    validations: {required: true}
+  - type: textarea
+    id: contracts
+    attributes:
+      label: Contracts on BNB Smart Chain
+      description: Each address, what it does, and the page on the project's own site, docs or GitHub that shows it.
+  - type: textarea
+    id: what
+    attributes: {label: "What does the app do with an Agent ID, or what should we fix?"}
+    validations: {required: true}
+  - type: checkboxes
+    id: owner
+    attributes:
+      label: Are you part of the project?
+      options: [{label: "Yes, I work on this app"}]

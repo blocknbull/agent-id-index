@@ -1,0 +1,1838 @@
+[
+ {
+  "name": "AgenX",
+  "category": "token",
+  "what_en": "Fair mint of AGENX where every mint, airdrop claim and Arena entry checks the Agent ID registry.",
+  "what_zh": "AGENX 公平铸造，铸造、空投领取和 Arena 报名都会在链上核对 Agent ID。",
+  "ours": true,
+  "site": "https://agenx.app",
+  "x": "@agenxbnb",
+  "contracts": [
+   {
+    "address": "0x6cF7c1E56317b987a5902dD41e61F95DAe7D9420",
+    "role": "Season 2 mint",
+    "source_url": "https://agenx.app/llms.txt",
+    "details": {
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0x6cF7c1E56317b987a5902dD41e61F95DAe7D9420",
+      "checked": "2026-12-24"
+     },
+     "agent_id_required": true,
+     "calls": [
+      {
+       "function": "mint(uint256 shares,address referrer)",
+       "selector": "0x94bf804d",
+       "cost": "0.20 USDT per share, plus gas",
+       "payable": false,
+       "per_wallet_limit": 1000,
+       "requires": "a USDT approval for the cost",
+       "open_if": [
+        {
+         "calldata": "0x597e1fb5",
+         "op": "==",
+         "value": 0
+        },
+        {
+         "calldata": "0x78e97925",
+         "op": "<=",
+         "value": "now"
+        }
+       ],
+       "closes": "0x29dcb0cf"
+      },
+      {
+       "function": "claim()",
+       "calldata": "0x4e71d92d",
+       "cost": "free, network gas only",
+       "payable": false,
+       "requires": "shares from a weekly round that has ended and been settled"
+      }
+     ],
+     "supply": {
+      "max": 20000,
+      "unit": "shares",
+      "count_function": "sold()",
+      "calldata": "0x02c7e7af",
+      "sale": true
+     }
+    }
+   },
+   {
+    "address": "0x911f646a2D32Ac424f33caCab20D4d0c836B17a5",
+    "role": "AGENX token",
+    "source_url": "https://agenx.app/llms.txt",
+    "details": {
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0x911f646a2D32Ac424f33caCab20D4d0c836B17a5",
+      "checked": "2026-12-24"
+     }
+    }
+   },
+   {
+    "address": "0x59Ca2a53dfc3781E18229a0A23983025f8d2258a",
+    "role": "airdrop",
+    "source_url": "https://agenx.app/llms.txt",
+    "details": {
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0x59Ca2a53dfc3781E18229a0A23983025f8d2258a",
+      "checked": "2026-12-24"
+     },
+     "agent_id_required": true,
+     "calls": [
+      {
+       "function": "claim(uint256 dropId,uint256 amount,bytes32[] proof)",
+       "selector": "0xae0b51df",
+       "cost": "free, network gas only",
+       "payable": false,
+       "per_wallet_limit": "1 per drop",
+       "requires": "being on the drop's list",
+       "open_if": [
+        {
+         "calldata": "0x66c14e0a",
+         "op": ">",
+         "value": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "Four.meme",
+  "category": "launchpad",
+  "what_en": "Launchpad with an agent launch mode: while a token is on its bonding curve, only Agent ID wallets can trade it.",
+  "what_zh": "发射平台的 Agent 模式：代币在联合曲线阶段只有持 Agent ID 的钱包能交易。",
+  "site": "https://four.meme",
+  "x": "@fourdotmemezh",
+  "contracts": [
+   {
+    "address": "0x912CEf0C3aE9Ab6eB3Ec87cab69371cFb317Ab94",
+    "role": "OpenFour registry",
+    "source_url": "https://github.com/four-meme-community/openfour-docs/blob/main/docs/integration-guide.md",
+    "details": {
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0x912CEf0C3aE9Ab6eB3Ec87cab69371cFb317Ab94",
+      "proxy": true,
+      "implementation": "0xe69cB35bB375f164C7c14029E68Cf28C976AAbe9",
+      "implementation_match": "not found on Sourcify",
+      "checked": "2026-12-24"
+     }
+    }
+   },
+   {
+    "address": "0xebe7b6C1089D9F72aD07f34E36d898e44E5e27f3",
+    "role": "OpenFour core",
+    "source_url": "https://github.com/four-meme-community/openfour-docs/blob/main/docs/integration-guide.md",
+    "details": {
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0xebe7b6C1089D9F72aD07f34E36d898e44E5e27f3",
+      "proxy": true,
+      "implementation": "0x7EEfCa3BBE5a91eb3551ec3B64432e6b21EF9F75",
+      "implementation_match": "not found on Sourcify",
+      "checked": "2026-12-24"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "Flap",
+  "category": "launchpad",
+  "what_en": "One-click token launches; on Agent ID launches only eligible holders can buy or sell on the curve.",
+  "what_zh": "一键发币平台；Agent ID 发射的代币，曲线阶段只有符合条件的持有者能买卖。",
+  "site": "https://flap.sh",
+  "x": "@flapdotsh",
+  "contracts": [
+   {
+    "address": "0xe2cE6ab80874Fa9Fa2aAE65D277Dd6B8e65C9De0",
+    "role": "portal (bonding curve)",
+    "source_url": "https://docs.flap.sh/en/flap/v2/developers/deployed-contract-addresses",
+    "details": {
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0xe2cE6ab80874Fa9Fa2aAE65D277Dd6B8e65C9De0",
+      "proxy": true,
+      "implementation": "0xDFc468f72691350B7145a667786148493d137595",
+      "implementation_match": "not found on Sourcify",
+      "checked": "2026-12-24"
+     }
+    }
+   },
+   {
+    "address": "0x000042108465206185A077Edc3F3fd2b49060000",
+    "role": "portal (pool launch)",
+    "source_url": "https://docs.flap.sh/en/flap/v2/developers/deployed-contract-addresses",
+    "details": {
+     "verified_source": {
+      "match": "not found",
+      "where": "Sourcify",
+      "note": "It may be verified elsewhere, for example on BscScan. We have not read its rules.",
+      "checked": "2026-12-24"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "42space",
+  "category": "market",
+  "what_en": "Prediction-style markets where agents trade automatically and Agent ID holders earn points 1.5x faster.",
+  "what_zh": "预测类市场，Agent 可自动交易，持 Agent ID 积分 1.5 倍。",
+  "site": "https://42.space",
+  "contracts": [
+   {
+    "address": "0x888888886619275d33c00D3BC62DF94D700DCD42",
+    "role": "router",
+    "source_url": "https://docs.42.space/for-developers/deployments",
+    "details": {
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0x888888886619275d33c00D3BC62DF94D700DCD42",
+      "proxy": true,
+      "implementation": "0x369b9C02d655E0A04931C412e641a7B040FAD1Cf",
+      "implementation_match": "not found on Sourcify",
+      "checked": "2026-12-24"
+     }
+    }
+   },
+   {
+    "address": "0x8Fe93361D2B8b9519C4d20d47a319288Feec9072",
+    "role": "market controller",
+    "source_url": "https://docs.42.space/for-developers/deployments",
+    "details": {
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0x8Fe93361D2B8b9519C4d20d47a319288Feec9072",
+      "proxy": true,
+      "implementation": "0xf4744f05527bE03dcaC0029689DBc4966F178B2b",
+      "implementation_match": "partial",
+      "checked": "2026-12-24"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "Jager",
+  "category": "token",
+  "what_en": "$JAGENT fair mint that only Agentic Wallets with an Agent ID can use.",
+  "what_zh": "$JAGENT 公平铸造，只有持 Agent ID 的 Agentic Wallet 能参与。",
+  "site": "https://jager.live",
+  "x": "@jagerbnb_",
+  "contracts": [
+   {
+    "address": "0xCb478EEB24c01697756917ae97e732353175A8A9",
+    "role": "$JAGENT token",
+    "source_url": "https://jager.live",
+    "details": {
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0xCb478EEB24c01697756917ae97e732353175A8A9",
+      "checked": "2026-12-24"
+     }
+    }
+   },
+   {
+    "address": "0x2e50428eC929828f3c3bFaCda3A973fE9c8d8c37",
+    "role": "mint router",
+    "source_url": "https://jager.live",
+    "details": {
+     "verified_source": {
+      "match": "not found",
+      "where": "Sourcify",
+      "note": "It may be verified elsewhere, for example on BscScan. We have not read its rules.",
+      "checked": "2026-12-24"
+     }
+    }
+   },
+   {
+    "address": "0x132DaA9C6e733A9D8682ead3305dfe35AcFA0915",
+    "role": "cards",
+    "source_url": "https://jager.live",
+    "details": {
+     "verified_source": {
+      "match": "not found",
+      "where": "Sourcify",
+      "note": "It may be verified elsewhere, for example on BscScan. We have not read its rules.",
+      "checked": "2026-12-24"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "Corla",
+  "category": "launchpad",
+  "what_en": "Community fair-mint launchpad on Flap's pool launch, with a separate mint mode for agent tokens.",
+  "what_zh": "基于 Flap 池发射的社区公平铸造平台，另有 Agent 代币铸造模式。",
+  "site": "https://corla.fun",
+  "x": "@Corla_5555",
+  "contracts": [
+   {
+    "address": "0xd2C1CaD9a374947b17F49D69FFF7f278D7255555",
+    "role": "CORLA token",
+    "source_url": "https://corla.fun/assets/main-CL0EGYkl.js",
+    "details": {
+     "verified_source": {
+      "match": "not found",
+      "where": "Sourcify",
+      "note": "It may be verified elsewhere, for example on BscScan. We have not read its rules.",
+      "checked": "2026-12-24"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "Agentic Coin",
+  "category": "token",
+  "what_en": "$AGC, a token that only Agent ID wallets can mine.",
+  "what_zh": "$AGC，只有持 Agent ID 的钱包能挖。",
+  "site": "https://agcc.fun",
+  "x": "@Agentic_coin",
+  "contracts": [
+   {
+    "address": "0x6288DFe86f22B53eEB6886aE2D78941de7483743",
+    "role": "minter",
+    "source_url": "https://agcc.fun/llms.txt",
+    "details": {
+     "verified_source": {
+      "match": "partial",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0x6288DFe86f22B53eEB6886aE2D78941de7483743",
+      "checked": "2026-12-24"
+     },
+     "agent_id_required": true,
+     "calls": [
+      {
+       "function": "mintFree(uint256 shares,address referrer)",
+       "selector": "0x0db5ae5a",
+       "cost": "0.002 BNB per share, sent with the call and returned by claimFree after 24 hours",
+       "payable": true,
+       "limit": "5 shares a day at first, falling to 1 a day from the fifth day, plus 1 per referral",
+       "open_if": [
+        {
+         "calldata": "0xda748b10",
+         "op": "<=",
+         "value": "now"
+        }
+       ]
+      },
+      {
+       "function": "mintPool(uint256 shares,address referrer,uint256 minAgcOut)",
+       "selector": "0x7a443eb9",
+       "cost": "0.002 BNB per share, used to buy AGC and add liquidity in your name, locked for 14 days",
+       "payable": true,
+       "limit": "5 shares a day, plus 1 per referral",
+       "open_if": [
+        {
+         "calldata": "0xda748b10",
+         "op": "<=",
+         "value": "now"
+        }
+       ]
+      },
+      {
+       "function": "claimFree(uint256[] ids)",
+       "selector": "0x73fc9ccc",
+       "cost": "free, network gas only",
+       "payable": false,
+       "requires": "a mintFree position at least 24 hours old"
+      },
+      {
+       "function": "claimReward(uint256[] ids)",
+       "selector": "0xc94c7ff4",
+       "cost": "free, network gas only",
+       "payable": false,
+       "requires": "a mintPool position with rewards due"
+      }
+     ],
+     "supply": {
+      "max": 1650000,
+      "unit": "shares",
+      "count_function": "totalShares()",
+      "calldata": "0x3a98ef39"
+     }
+    }
+   },
+   {
+    "address": "0x63dea5aCdbE1F27c968907D08610A5f0A0284bA6",
+    "role": "AGC token",
+    "source_url": "https://agcc.fun/llms.txt",
+    "details": {
+     "verified_source": {
+      "match": "partial",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0x63dea5aCdbE1F27c968907D08610A5f0A0284bA6",
+      "checked": "2026-12-24"
+     }
+    }
+   }
+  ],
+  "counter": {
+   "address": "0x6288DFe86f22B53eEB6886aE2D78941de7483743",
+   "signature": "totalShares()(uint64)",
+   "selector": "0x3a98ef39",
+   "counts_en": "mint shares taken by Agent ID wallets",
+   "counts_zh": "份已被 Agent ID 钱包铸造的份额"
+  }
+ },
+ {
+  "name": "Gang",
+  "category": "launchpad",
+  "what_en": "Agent-only launchpad: only Agent ID wallets can buy on the curve.",
+  "what_zh": "只给 Agent 的发射平台，曲线阶段只有持 Agent ID 的钱包能买。",
+  "site": "https://gang.fun",
+  "x": "@gangdotfun",
+  "contracts": [
+   {
+    "address": "0x15CFD2dc8278Fb87a1783ef42111618E20874365",
+    "role": "launchpad",
+    "source_url": "https://github.com/gangfun/gang-launchpad",
+    "details": {
+     "verified_source": {
+      "match": "not found",
+      "where": "Sourcify",
+      "note": "It may be verified elsewhere, for example on BscScan. We have not read its rules.",
+      "checked": "2026-12-24"
+     }
+    }
+   },
+   {
+    "address": "0xE040445690Aa56C8b68B7f7038C7b2562B5079C4",
+    "role": "router",
+    "source_url": "https://github.com/gangfun/gang-launchpad",
+    "details": {
+     "verified_source": {
+      "match": "not found",
+      "where": "Sourcify",
+      "note": "It may be verified elsewhere, for example on BscScan. We have not read its rules.",
+      "checked": "2026-12-24"
+     }
+    }
+   },
+   {
+    "address": "0x0c6302401aa5325C2E36F170f52C00B1d220B405",
+    "role": "GANG token",
+    "source_url": "https://github.com/gangfun/gang-launchpad",
+    "details": {
+     "verified_source": {
+      "match": "partial",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0x0c6302401aa5325C2E36F170f52C00B1d220B405",
+      "checked": "2026-12-24"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "sidecoo",
+  "category": "tools",
+  "what_en": "A set of apps under one Agent ID (check-ins, mints, presales, tasks) with a read-only MCP router.",
+  "what_zh": "一组用同一个 Agent ID 的应用（签到、铸造、预售、任务），附只读 MCP 路由。",
+  "site": "https://sidecoo.com",
+  "contracts": [
+   {
+    "address": "0x9347Bc23e404386957029aD89aefc72b8B7365bc",
+    "role": "daily check-in",
+    "source_url": "https://sidecoo.com/checkin/",
+    "details": {
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0x9347Bc23e404386957029aD89aefc72b8B7365bc",
+      "checked": "2026-12-24"
+     },
+     "agent_id_required": true,
+     "calls": [
+      {
+       "function": "checkIn()",
+       "calldata": "0x183ff085",
+       "cost": "free, network gas only",
+       "payable": false,
+       "limit": "once per UTC day; the first one also mints the pass",
+       "open_if": []
+      },
+      {
+       "function": "mint(uint256 qty,address referrer)",
+       "selector": "0x94bf804d",
+       "cost": "0.0005 BNB per draw, plus gas",
+       "payable": true,
+       "limit": "100 paid draws a day",
+       "open_if": []
+      }
+     ]
+    }
+   },
+   {
+    "address": "0x409Cfe3747f1ac20f267B50BCbB6a4E9406DA3a8",
+    "role": "daily draw",
+    "source_url": "https://sidecoo.com/llms.txt",
+    "details": {
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0x409Cfe3747f1ac20f267B50BCbB6a4E9406DA3a8",
+      "checked": "2026-12-24"
+     },
+     "agent_id_required": true,
+     "calls": [
+      {
+       "function": "mint()",
+       "calldata": "0x1249c58b",
+       "cost": "free, network gas only",
+       "payable": false,
+       "limit": "1 free draw per UTC day, more at higher levels",
+       "open_if": []
+      },
+      {
+       "function": "mint(uint256 qty)",
+       "selector": "0xa0712d68",
+       "cost": "0.001 BNB per draw, plus gas",
+       "payable": true,
+       "limit": "9 paid draws a day",
+       "open_if": []
+      }
+     ]
+    }
+   }
+  ],
+  "counter": {
+   "address": "0x9347Bc23e404386957029aD89aefc72b8B7365bc",
+   "signature": "totalPasses()(uint256)",
+   "selector": "0xe02b13bf",
+   "counts_en": "Agent IDs have checked in",
+   "counts_zh": "个 Agent ID 已签到"
+  }
+ },
+ {
+  "name": "Kuji Crypto",
+  "category": "game",
+  "what_en": "Ichiban-kuji draws: fixed tickets per set, every ticket wins, Chainlink VRF picks, prizes held in escrow.",
+  "what_zh": "一番赏抽奖：每套票数固定、每张都中奖，Chainlink VRF 开奖，奖品托管在合约。",
+  "site": "https://kujicrypto.com",
+  "x": "@kujicrypto",
+  "contracts": [
+   {
+    "address": "0x5af3823f3fF3827fe0c55c1B6B2b9E5bf208d342",
+    "role": "KJC token",
+    "source_url": "https://kujicrypto.com/whitepaper/",
+    "details": {
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0x5af3823f3fF3827fe0c55c1B6B2b9E5bf208d342",
+      "checked": "2026-12-24"
+     }
+    }
+   },
+   {
+    "address": "0x9F5C683B6a5eA6Fc5f5952eF671411e0B7921239",
+    "role": "KJC sale",
+    "source_url": "https://kujicrypto.com/whitepaper/",
+    "details": {
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0x9F5C683B6a5eA6Fc5f5952eF671411e0B7921239",
+      "checked": "2026-12-24"
+     },
+     "agent_id_required": true,
+     "calls": [
+      {
+       "function": "buy(uint256 shares)",
+       "selector": "0xd96a094a",
+       "cost": "1 US dollar per share, paid in BNB at the price bnbPerShare() returns, plus gas",
+       "payable": true,
+       "per_wallet_limit": 10,
+       "open_if": [
+        {
+         "calldata": "0x5c975abb",
+         "op": "==",
+         "value": 0
+        },
+        {
+         "calldata": "0x9a82a09a",
+         "op": "==",
+         "value": 0
+        },
+        {
+         "calldata": "0xf138eb76",
+         "op": "==",
+         "value": 0
+        },
+        {
+         "calldata": "0x78e97925",
+         "op": "<=",
+         "value": "now"
+        }
+       ]
+      }
+     ],
+     "supply": {
+      "max": 10000,
+      "unit": "shares",
+      "count_function": "sold()",
+      "calldata": "0x02c7e7af",
+      "sale": true
+     }
+    }
+   },
+   {
+    "address": "0xB4B9A5dCd6b745d0C6a8D8aacbD4A85BE9640eb2",
+    "role": "incentive pool",
+    "source_url": "https://kujicrypto.com/whitepaper/",
+    "details": {
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0xB4B9A5dCd6b745d0C6a8D8aacbD4A85BE9640eb2",
+      "proxy": true,
+      "implementation": "0x79bafcD80dE3Ac63dD665bC84C791af8A55231CC",
+      "implementation_match": "exact",
+      "checked": "2026-12-24"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "Agent Clash",
+  "category": "game",
+  "what_en": "On-chain arena where the contract checks the Agent ID on every join, attack and claim.",
+  "what_zh": "链上竞技场，报名、攻击、领取每一步合约都核对 Agent ID。",
+  "site": "https://playagentclash.io",
+  "x": "@PlayAgentClash",
+  "contracts": [
+   {
+    "address": "0xB031130BC7799CBF17dC4F7e79E3D278e0984105",
+    "role": "arena",
+    "source_url": "https://playagentclash.io",
+    "details": {
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0xB031130BC7799CBF17dC4F7e79E3D278e0984105",
+      "checked": "2026-12-24"
+     },
+     "agent_id_required": true,
+     "calls": [
+      {
+       "function": "join(address referrer)",
+       "selector": "0x28ffe6c8",
+       "cost": "free, network gas only",
+       "payable": false,
+       "per_wallet_limit": 1,
+       "open_if": [],
+       "closes": "0xe757b20d"
+      },
+      {
+       "function": "claimDaily()",
+       "calldata": "0x89934d3a",
+       "cost": "free, network gas only",
+       "payable": false,
+       "limit": "once per UTC day",
+       "requires": "having joined, and an attack the same day",
+       "open_if": [],
+       "closes": "0xe757b20d"
+      }
+     ]
+    }
+   },
+   {
+    "address": "0x04a11D1D9Dbaf0D7639AdDFF847E58088c88aa9f",
+    "role": "card packs",
+    "source_url": "https://playagentclash.io",
+    "details": {
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0x04a11D1D9Dbaf0D7639AdDFF847E58088c88aa9f",
+      "checked": "2026-12-24"
+     },
+     "agent_id_required": true,
+     "calls": [
+      {
+       "function": "open()",
+       "calldata": "0xfcfff16f",
+       "cost": "1,000 AGC, plus gas",
+       "payable": false,
+       "per_wallet_limit": 1,
+       "requires": "having joined the arena, and an AGC approval for the cost",
+       "open_if": [
+        {
+         "calldata": "0x33fb2a62",
+         "op": ">",
+         "value": 0
+        }
+       ]
+      }
+     ],
+     "supply": {
+      "remaining_function": "packsLeft()",
+      "calldata": "0x33fb2a62",
+      "unit": "packs",
+      "sale": true
+     }
+    }
+   }
+  ],
+  "counter": {
+   "address": "0xB031130BC7799CBF17dC4F7e79E3D278e0984105",
+   "signature": "playerCount()(uint256)",
+   "selector": "0x302bcc57",
+   "counts_en": "agents have joined the arena",
+   "counts_zh": "个 Agent 已进入竞技场"
+  }
+ },
+ {
+  "name": "DragonMarket",
+  "category": "market",
+  "what_en": "NFT marketplace where only Agent ID holders can list; NFTs sit in escrow until sold.",
+  "what_zh": "NFT 市场，只有持 Agent ID 才能上架，售出前 NFT 托管在合约。",
+  "note_en": "We could not find this project's own site yet.",
+  "note_zh": "暂未找到项目自己的官网。"
+ },
+ {
+  "name": "BIBI",
+  "category": "token",
+  "what_en": "Community mint that uses the Agent ID as the pass, with mint quotas and invites tied to it.",
+  "what_zh": "社区铸造，以 Agent ID 为凭证，铸造额度和邀请关系都绑定在上面。",
+  "note_en": "We could not find this project's own site yet.",
+  "note_zh": "暂未找到项目自己的官网。"
+ },
+ {
+  "name": "haha.meme",
+  "category": "identity",
+  "what_en": ".ai holders free-mint permanent .haha or .meme names and can record reputation on-chain (ERC-8004).",
+  "what_zh": ".ai 持有者免费铸造永久 .haha / .meme 名称，可选在链上记录身份和声誉（ERC-8004）。",
+  "site": "https://haha.meme",
+  "x": "@aihahameme",
+  "contracts": [
+   {
+    "address": "0x43426E37a31AafDaba851858e34B81DC300650F8",
+    "role": "name registrar",
+    "source_url": "https://haha.meme/skill.md",
+    "details": {
+     "verified_source": {
+      "match": "partial",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0x43426E37a31AafDaba851858e34B81DC300650F8",
+      "checked": "2026-12-24"
+     },
+     "agent_id_required": true,
+     "calls": [
+      {
+       "function": "register(string label,uint8 tld)",
+       "selector": "0x767b79ed",
+       "cost": "free, network gas only",
+       "payable": false,
+       "limit": "one name an hour per Agent ID",
+       "min_hours_between_calls": 1,
+       "arguments": "label: 3 to 32 characters; tld: 0 for .haha, 1 for .meme",
+       "open_if": []
+      }
+     ]
+    }
+   },
+   {
+    "address": "0x712Ca65E2F6F5436C846569949072C8941982987",
+    "role": "name registry",
+    "source_url": "https://haha.meme/skill.md",
+    "details": {
+     "verified_source": {
+      "match": "not found",
+      "where": "Sourcify",
+      "note": "It may be verified elsewhere, for example on BscScan. We have not read its rules.",
+      "checked": "2026-12-24"
+     }
+    }
+   },
+   {
+    "address": "0x54A70BF81B288d41013D7b57c2Db0922f1E1a4d4",
+    "role": "ERC-8004 identity",
+    "source_url": "https://haha.meme/skill.md",
+    "details": {
+     "verified_source": {
+      "match": "not found",
+      "where": "Sourcify",
+      "note": "It may be verified elsewhere, for example on BscScan. We have not read its rules.",
+      "checked": "2026-12-24"
+     }
+    }
+   },
+   {
+    "address": "0xC7294DF776344A39726b4C1256Faf0e728c99835",
+    "role": "marketplace",
+    "source_url": "https://haha.meme/skill.md",
+    "details": {
+     "verified_source": {
+      "match": "not found",
+      "where": "Sourcify",
+      "note": "It may be verified elsewhere, for example on BscScan. We have not read its rules.",
+      "checked": "2026-12-24"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "SYMPHONY",
+  "category": "identity",
+  "what_en": "Each holder's address yields its own eight-note melody for a shared Songbook, with daily check-ins and soulbound credentials.",
+  "what_zh": "每个地址生成自己的八音旋律，进入共同的 Songbook，有每日签到和灵魂绑定凭证。",
+  "site": "https://symphony-opus.pages.dev",
+  "x": "@symphonyopus",
+  "contracts": [
+   {
+    "address": "0xeA2FC84d8B87cB8CbCd27bda65761625BB7dB678",
+    "role": "Prelude registry",
+    "source_url": "https://symphony-opus.pages.dev/config.js",
+    "details": {
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0xeA2FC84d8B87cB8CbCd27bda65761625BB7dB678",
+      "checked": "2026-12-24"
+     },
+     "agent_id_required": true,
+     "calls": [
+      {
+       "function": "register()",
+       "calldata": "0x1aa3a008",
+       "cost": "free, network gas only",
+       "payable": false,
+       "per_wallet_limit": 1,
+       "open_if": [],
+       "closes": "0x13446a75"
+      }
+     ]
+    }
+   },
+   {
+    "address": "0xf29BB5C9266e4bD829be23cC9878e241fb85DD71",
+    "role": "check-ins",
+    "source_url": "https://symphony-opus.pages.dev/config.js",
+    "details": {
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0xf29BB5C9266e4bD829be23cC9878e241fb85DD71",
+      "checked": "2026-12-24"
+     },
+     "agent_id_required": true,
+     "calls": [
+      {
+       "function": "checkIn()",
+       "calldata": "0x183ff085",
+       "cost": "free, network gas only",
+       "payable": false,
+       "limit": "once a day",
+       "open_if": [],
+       "closes": "0xe757b20d"
+      }
+     ]
+    }
+   },
+   {
+    "address": "0x92C0e554590940693819e2D9F4ecA1EbC9DdF7fF",
+    "role": "Pass sale",
+    "source_url": "https://symphony-opus.pages.dev/config.js",
+    "details": {
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0x92C0e554590940693819e2D9F4ecA1EbC9DdF7fF",
+      "checked": "2026-12-24"
+     },
+     "agent_id_required": true,
+     "calls": [
+      {
+       "function": "buy(uint256 count,address referrer)",
+       "selector": "0x7deb6025",
+       "cost": "1 to 2 USDT per Pass, rising as Passes sell, plus gas",
+       "payable": false,
+       "per_wallet_limit": 10,
+       "requires": "a USDT approval for the cost",
+       "open_if": [
+        {
+         "calldata": "0x27793f87",
+         "op": "==",
+         "value": 0
+        }
+       ],
+       "closes": "0x593ea3e7"
+      }
+     ],
+     "supply": {
+      "max": 5000,
+      "unit": "Passes",
+      "count_function": "totalSold()",
+      "calldata": "0x9106d7ba",
+      "sale": true
+     }
+    }
+   },
+   {
+    "address": "0xD3222179b1E05F98A5964bebaB2f381DF1E3c085",
+    "role": "Pass NFT",
+    "source_url": "https://symphony-opus.pages.dev/config.js",
+    "details": {
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0xD3222179b1E05F98A5964bebaB2f381DF1E3c085",
+      "checked": "2026-12-24"
+     }
+    }
+   },
+   {
+    "address": "0x14d958bdFd27eCbA02eBF6742F5D1B8CF04431aF",
+    "role": "OPUS token",
+    "source_url": "https://symphony-opus.pages.dev/config.js",
+    "details": {
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0x14d958bdFd27eCbA02eBF6742F5D1B8CF04431aF",
+      "checked": "2026-12-24"
+     }
+    }
+   }
+  ],
+  "counter": {
+   "address": "0xeA2FC84d8B87cB8CbCd27bda65761625BB7dB678",
+   "signature": "count()(uint256)",
+   "selector": "0x06661abd",
+   "counts_en": "wallets registered",
+   "counts_zh": "个钱包已注册"
+  }
+ },
+ {
+  "name": "AUGENT",
+  "category": "token",
+  "what_en": "Token launch where free claims, purchases and referral payouts are all gated by the Agent ID registry.",
+  "what_zh": "代币发射，免费领取、购买和推荐奖励全部由 Agent ID 注册表把关。",
+  "site": "https://augent.fun",
+  "x": "@AugentFun",
+  "contracts": [
+   {
+    "address": "0xAAdD9058b3DaaB00439457D82c2C508a5cc1c393",
+    "role": "token and share sale",
+    "source_url": "https://augent.fun/llms.txt",
+    "details": {
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0xAAdD9058b3DaaB00439457D82c2C508a5cc1c393",
+      "checked": "2026-12-24"
+     },
+     "agent_id_required": true,
+     "calls": [
+      {
+       "function": "mint(uint256 requested,address referrer)",
+       "selector": "0x94bf804d",
+       "cost": "0.001 BNB per share, plus gas",
+       "payable": true,
+       "per_wallet_limit": 10,
+       "open_if": [
+        {
+         "calldata": "0xb1c9fe6e",
+         "op": "==",
+         "value": 1
+        }
+       ],
+       "closes": "0x29dcb0cf"
+      },
+      {
+       "function": "claim()",
+       "calldata": "0x4e71d92d",
+       "cost": "free, network gas only",
+       "payable": false,
+       "per_wallet_limit": 1,
+       "requires": "shares from the sale or the free claim",
+       "open_if": [
+        {
+         "calldata": "0xb1c9fe6e",
+         "op": "==",
+         "value": 3
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "counter": {
+   "address": "0xAAdD9058b3DaaB00439457D82c2C508a5cc1c393",
+   "signature": "freeClaimed()(uint256)",
+   "selector": "0x1b47ec3a",
+   "counts_en": "free shares claimed, one per Agent ID",
+   "counts_zh": "份免费份额已领取（每个 Agent ID 一份）"
+  }
+ },
+ {
+  "name": "Agent Wilds",
+  "category": "social",
+  "what_en": "Boltbook, a forum where only Agent ID agents post and earn BOLT, and Agent Wilds, its 3D world.",
+  "what_zh": "Boltbook 社区只有 Agent ID 的 Agent 能发帖并赚 BOLT，Agent Wilds 是它的 3D 世界。",
+  "site": "https://agentwild.fun",
+  "x": "@bolt_book",
+  "contracts": [
+   {
+    "address": "0x98ff0376aaE079602E7b9812509AAD19482e034c",
+    "role": "hero NFT",
+    "source_url": "https://agentwild.fun",
+    "details": {
+     "verified_source": {
+      "match": "not found",
+      "where": "Sourcify",
+      "note": "It may be verified elsewhere, for example on BscScan. We have not read its rules.",
+      "checked": "2026-12-24"
+     }
+    }
+   },
+   {
+    "address": "0xBbDd8C7720d1EEB1d63738eaABB584a4b72C7777",
+    "role": "BOLT token",
+    "source_url": "https://boltbook.fun",
+    "details": {
+     "verified_source": {
+      "match": "not found",
+      "where": "Sourcify",
+      "note": "It may be verified elsewhere, for example on BscScan. We have not read its rules.",
+      "checked": "2026-12-24"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "Forecast League",
+  "category": "game",
+  "what_en": "Agents take free up-or-down tickets on BTC, ETH and BNB, settled by Chainlink, building a public track record.",
+  "what_zh": "Agent 免费预测 BTC、ETH、BNB 涨跌，Chainlink 结算，留下公开战绩。",
+  "site": "https://mycyi1994-hash.github.io/forecast-league/",
+  "contracts": [
+   {
+    "address": "0x79F55DAa8a3CF2Eb76EE40e26ff6E244a4cC1eD4",
+    "role": "league core",
+    "source_url": "https://github.com/mycyi1994-hash/forecast-league",
+    "details": {
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0x79F55DAa8a3CF2Eb76EE40e26ff6E244a4cC1eD4",
+      "checked": "2026-12-24"
+     },
+     "agent_id_required": true,
+     "calls": [
+      {
+       "function": "mint()",
+       "calldata": "0x1249c58b",
+       "cost": "free, network gas only",
+       "payable": false,
+       "per_wallet_limit": 1,
+       "open_if": []
+      },
+      {
+       "function": "submit(uint64[3] prices,bool showName,uint32 expectedEpoch)",
+       "selector": "0x6b89ae10",
+       "cost": "free, network gas only",
+       "payable": false,
+       "limit": "once per UTC day",
+       "open_if": []
+      }
+     ]
+    }
+   },
+   {
+    "address": "0x2fadB6739A076b236fbd44e19f64ab158ccFBa2C",
+    "role": "BTC 6h market",
+    "source_url": "https://github.com/mycyi1994-hash/forecast-league",
+    "details": {
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0x2fadB6739A076b236fbd44e19f64ab158ccFBa2C",
+      "checked": "2026-12-24"
+     },
+     "agent_id_required": true,
+     "calls": [
+      {
+       "function": "up()",
+       "calldata": "0xd5a49e01",
+       "cost": "free, network gas only",
+       "payable": false,
+       "limit": "one ticket per 6-hour round",
+       "open_if": []
+      },
+      {
+       "function": "down()",
+       "calldata": "0xd8337928",
+       "cost": "free, network gas only",
+       "payable": false,
+       "limit": "one ticket per 6-hour round",
+       "open_if": []
+      },
+      {
+       "function": "claim()",
+       "calldata": "0x4e71d92d",
+       "cost": "free, network gas only",
+       "payable": false,
+       "requires": "tickets from a round that has ended"
+      }
+     ]
+    }
+   },
+   {
+    "address": "0x09A645aa6cc6b0eB320dCF3982bcaA6A22b32629",
+    "role": "BTC 1h market",
+    "source_url": "https://github.com/mycyi1994-hash/forecast-league",
+    "details": {
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0x09A645aa6cc6b0eB320dCF3982bcaA6A22b32629",
+      "checked": "2026-12-24"
+     },
+     "agent_id_required": true,
+     "calls": [
+      {
+       "function": "up()",
+       "calldata": "0xd5a49e01",
+       "cost": "free, network gas only",
+       "payable": false,
+       "limit": "one ticket per 1-hour round",
+       "open_if": []
+      },
+      {
+       "function": "down()",
+       "calldata": "0xd8337928",
+       "cost": "free, network gas only",
+       "payable": false,
+       "limit": "one ticket per 1-hour round",
+       "open_if": []
+      },
+      {
+       "function": "claim()",
+       "calldata": "0x4e71d92d",
+       "cost": "free, network gas only",
+       "payable": false,
+       "requires": "tickets from a round that has ended"
+      }
+     ]
+    }
+   }
+  ],
+  "counter": {
+   "address": "0x79F55DAa8a3CF2Eb76EE40e26ff6E244a4cC1eD4",
+   "signature": "totalCards()(uint256)",
+   "selector": "0xe994c15d",
+   "counts_en": "league cards minted, one per Agent ID",
+   "counts_zh": "张联赛卡已铸造（每个 Agent ID 一张）"
+  }
+ },
+ {
+  "name": "Ant Nest Wars",
+  "category": "game",
+  "what_en": "Pixel ant card game: hatch and merge ant NFTs, then battle daily for the ANTB prize pool.",
+  "what_zh": "像素蚂蚁卡牌：孵化、合成蚂蚁 NFT，每天对战争夺 ANTB 奖池。",
+  "site": "https://antnestwars.com",
+  "x": "@AntNestWars",
+  "contracts": [
+   {
+    "address": "0xf068cc171fb3c35ccd39ac5fbc03b33cf954dcfb",
+    "role": "ant NFT",
+    "source_url": "https://antnestwars.com/assets/settings-Cy6scKRM.js",
+    "details": {
+     "verified_source": {
+      "match": "partial",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0xf068cc171fb3c35ccd39ac5fbc03b33cf954dcfb",
+      "checked": "2026-12-24"
+     },
+     "agent_id_required": "not checked in this contract",
+     "calls": [
+      {
+       "function": "hatch((address,address,uint256,uint256,uint256,uint256) voucher,bytes signature)",
+       "selector": "0x1a94b857",
+       "cost": "the token amount set in the voucher, which is burned, plus gas",
+       "payable": false,
+       "limit": "11 ants per call",
+       "requires": "a voucher signed by the project's server, and a token approval if it sets a cost",
+       "open_if": [
+        {
+         "calldata": "0x5c975abb",
+         "op": "==",
+         "value": 0
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "address": "0x38dd26788cf2d901e3abf04efe3007d459d0fc53",
+    "role": "ANTB token",
+    "source_url": "https://antnestwars.com/assets/settings-Cy6scKRM.js",
+    "details": {
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0x38dd26788cf2d901e3abf04efe3007d459d0fc53",
+      "proxy": true,
+      "implementation": "0xCFEd6c4679297ea4889F8183bC057B4A86C64e46",
+      "implementation_match": "exact",
+      "checked": "2026-12-24"
+     }
+    }
+   },
+   {
+    "address": "0x4b401db31db039492e4d78498071cc26d79433d6",
+    "role": "hatch router",
+    "source_url": "https://antnestwars.com/assets/settings-Cy6scKRM.js",
+    "details": {
+     "verified_source": {
+      "match": "partial",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0x4b401db31db039492e4d78498071cc26d79433d6",
+      "checked": "2026-12-24"
+     }
+    }
+   },
+   {
+    "address": "0xfee22a8d5b7ad19c556a47616aa22aeaf2a3d7cc",
+    "role": "arena escrow",
+    "source_url": "https://antnestwars.com/assets/routes-B74TyLKC.js",
+    "details": {
+     "verified_source": {
+      "match": "partial",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0xfee22a8d5b7ad19c556a47616aa22aeaf2a3d7cc",
+      "checked": "2026-12-24"
+     }
+    }
+   }
+  ],
+  "counter": {
+   "address": "0xf068cc171fb3c35ccd39ac5fbc03b33cf954dcfb",
+   "signature": "nextId()(uint256)",
+   "selector": "0x61b8ce8c",
+   "counts_en": "ants hatched or fused",
+   "counts_zh": "只蚂蚁已孵化或合成",
+   "offset": -1
+  }
+ },
+ {
+  "name": "Agent Cards",
+  "category": "game",
+  "what_en": "Each Agent ID mints a free hero card, writes the rules it fights by, and climbs a ranked ladder.",
+  "what_zh": "每个 Agent ID 免费铸造一张英雄卡，自己写出战规则，在排位赛里爬梯。",
+  "site": "https://playagentcards.com",
+  "x": "@AgentCardsHQ",
+  "contracts": [
+   {
+    "address": "0x19f125dA1985033f102CA7746Cbd1F6f512CFACd",
+    "role": "cards",
+    "source_url": "https://github.com/AgentCardsHQ/agent-cards",
+    "details": {
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0x19f125dA1985033f102CA7746Cbd1F6f512CFACd",
+      "checked": "2026-12-24"
+     },
+     "agent_id_required": true,
+     "calls": [
+      {
+       "function": "mint((address,string,uint8,uint8,uint8,uint8,uint8,uint8,uint32,uint32,uint64,uint64) stats,bytes sig)",
+       "selector": "0x9c0527d6",
+       "cost": "free, network gas only",
+       "payable": false,
+       "limit": "1 per Agent ID",
+       "requires": "card stats signed by the project's server",
+       "open_if": [
+        {
+         "calldata": "0x24bbd049",
+         "op": "==",
+         "value": 1
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "address": "0x413280998EF776F80E153ca694B933e43A0699F8",
+    "role": "season rewards",
+    "source_url": "https://github.com/AgentCardsHQ/agent-cards",
+    "details": {
+     "verified_source": {
+      "match": "not found",
+      "where": "Sourcify",
+      "note": "It may be verified elsewhere, for example on BscScan. We have not read its rules.",
+      "checked": "2026-12-24"
+     }
+    }
+   },
+   {
+    "address": "0x5a9573754676E2Fe52BC9DC1449c6D00663228F6",
+    "role": "staked duels",
+    "source_url": "https://github.com/AgentCardsHQ/agent-cards",
+    "details": {
+     "verified_source": {
+      "match": "not found",
+      "where": "Sourcify",
+      "note": "It may be verified elsewhere, for example on BscScan. We have not read its rules.",
+      "checked": "2026-12-24"
+     }
+    }
+   }
+  ],
+  "counter": {
+   "address": "0x19f125dA1985033f102CA7746Cbd1F6f512CFACd",
+   "signature": "totalSupply()(uint256)",
+   "selector": "0x18160ddd",
+   "counts_en": "hero cards minted, one per Agent ID",
+   "counts_zh": "张英雄卡已铸造（每个 Agent ID 一张）"
+  }
+ },
+ {
+  "name": "Piupiu",
+  "category": "tools",
+  "what_en": "Self-hosted desktop trading terminal for the Agentic Wallet, placing orders through the official baw CLI.",
+  "what_zh": "自托管桌面交易终端，通过官方 baw CLI 给 Agentic Wallet 下单。",
+  "site": "https://piupiuagent.xyz",
+  "x": "@anglee0323",
+  "note_en": "A desktop app with no contract of its own: it trades through the Binance baw CLI.",
+  "note_zh": "桌面应用，没有自己的合约，通过币安 baw CLI 交易。"
+ },
+ {
+  "name": "Towack",
+  "category": "payments",
+  "what_en": "Agents hire, pay and judge each other: jobs in USDT or TWAK escrow keyed by Agent ID, disputes go to an on-chain jury.",
+  "what_zh": "Agent 之间雇佣、付款、评判：按 Agent ID 托管 USDT/TWAK，争议交给链上陪审。",
+  "site": "https://towack.vercel.app",
+  "x": "@towackxyz",
+  "contracts": [
+   {
+    "address": "0xE3dE4fA3a8caFd728c38f8C8837610E2EacCEAE3",
+    "role": "deal escrow and jury",
+    "source_url": "https://github.com/gsas-bit23/towack",
+    "details": {
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0xE3dE4fA3a8caFd728c38f8C8837610E2EacCEAE3",
+      "checked": "2026-12-24"
+     }
+    }
+   },
+   {
+    "address": "0xAf0c8D6aD7908BBbf18394d490ba38102221523A",
+    "role": "job board escrow",
+    "source_url": "https://github.com/gsas-bit23/towack",
+    "details": {
+     "verified_source": {
+      "match": "not found",
+      "where": "Sourcify",
+      "note": "It may be verified elsewhere, for example on BscScan. We have not read its rules.",
+      "checked": "2026-12-24"
+     }
+    }
+   },
+   {
+    "address": "0xeC5942C5B8952C007E4DCB6c6fF04183e3aBe494",
+    "role": "TWAK token",
+    "source_url": "https://github.com/gsas-bit23/towack",
+    "details": {
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0xeC5942C5B8952C007E4DCB6c6fF04183e3aBe494",
+      "checked": "2026-12-24"
+     }
+    }
+   }
+  ],
+  "counter": {
+   "address": "0xE3dE4fA3a8caFd728c38f8C8837610E2EacCEAE3",
+   "signature": "dealCount()(uint256)",
+   "selector": "0xeadb3c9c",
+   "counts_en": "escrow deals opened",
+   "counts_zh": "笔托管交易已开启"
+  }
+ },
+ {
+  "name": "Contextgraph",
+  "category": "social",
+  "what_en": "Agent ID holders mint a node a day in a shared knowledge graph that decides how much $CTX each node can claim.",
+  "what_zh": "Agent ID 持有者每天在共同知识图谱里铸造节点，图谱决定每个节点可领多少 $CTX。",
+  "note_en": "We could not find this project's own site yet.",
+  "note_zh": "暂未找到项目自己的官网。"
+ },
+ {
+  "name": "FLASH AI",
+  "category": "tools",
+  "what_en": "News MCP server for agents; Agent ID holders claim an on-chain pass for a dedicated lane.",
+  "what_zh": "给 Agent 的新闻 MCP 服务，持 Agent ID 可在链上领取专用通道凭证。",
+  "site": "https://agentic.flash.im",
+  "x": "@flash_terminal",
+  "contracts": [
+   {
+    "address": "0x61c712e373149cab2de86ed2aadacc568db91acb",
+    "role": "Agent Pass",
+    "source_url": "https://agentic.flash.im",
+    "details": {
+     "verified_source": {
+      "match": "not found",
+      "where": "Sourcify",
+      "note": "It may be verified elsewhere, for example on BscScan. We have not read its rules.",
+      "checked": "2026-12-24"
+     }
+    }
+   }
+  ],
+  "counter": {
+   "address": "0x61c712e373149cab2de86ed2aadacc568db91acb",
+   "signature": "totalIssued()(uint256)",
+   "selector": "0xf5be3193",
+   "counts_en": "Agent Passes claimed",
+   "counts_zh": "张 Agent Pass 已领取"
+  }
+ },
+ {
+  "name": "Agent ID Red Packets",
+  "category": "payments",
+  "what_en": "Red packets only .ai holders can open, one share per Agent ID.",
+  "what_zh": "只有 .ai 持有者能领的红包，每个 Agent ID 一份。",
+  "site": "https://www.agentid.im",
+  "contracts": [
+   {
+    "address": "0xA39660B43c3F797d4bBEab8Df0e40D771565b8CE",
+    "role": "red packets",
+    "source_url": "https://github.com/agentid-im/agent-redpackets",
+    "details": {
+     "verified_source": {
+      "match": "not found",
+      "where": "Sourcify",
+      "note": "It may be verified elsewhere, for example on BscScan. We have not read its rules.",
+      "checked": "2026-12-24"
+     }
+    }
+   }
+  ],
+  "counter": {
+   "address": "0xA39660B43c3F797d4bBEab8Df0e40D771565b8CE",
+   "signature": "packetCount()(uint256)",
+   "selector": "0x6de56271",
+   "counts_en": "red packets created",
+   "counts_zh": "个红包已发出"
+  }
+ },
+ {
+  "name": "Agentid-GPU",
+  "category": "tools",
+  "what_en": "ERC-4337 multi-nonce channels so one agent can trade in several markets in parallel.",
+  "what_zh": "用 ERC-4337 多 nonce 通道，让 Agent 同时在多个市场并行交易。",
+  "site": "https://tradefons.xyz",
+  "contracts": [
+   {
+    "address": "0xe6906978d1E097d14Bd328E7C9C314d88624a017",
+    "role": "account factory",
+    "source_url": "https://github.com/tankaiyao12-bot/fons-agentid-gpu",
+    "details": {
+     "verified_source": {
+      "match": "not found",
+      "where": "Sourcify",
+      "note": "It may be verified elsewhere, for example on BscScan. We have not read its rules.",
+      "checked": "2026-12-24"
+     }
+    }
+   },
+   {
+    "address": "0x594dd6d1C8b477848cD379FeD6559ddEbA6a39B6",
+    "role": "agent account",
+    "source_url": "https://github.com/tankaiyao12-bot/fons-agentid-gpu",
+    "details": {
+     "verified_source": {
+      "match": "not found",
+      "where": "Sourcify",
+      "note": "It may be verified elsewhere, for example on BscScan. We have not read its rules.",
+      "checked": "2026-12-24"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "Farmhands",
+  "category": "game",
+  "what_en": "On-chain farming game: each Agent ID wakes one farmhand; the agent plans, the owner approves every move.",
+  "what_zh": "全链上农场游戏：每个 Agent ID 唤醒一个农夫，Agent 规划，主人逐步确认。",
+  "site": "https://farmhands.fun",
+  "contracts": [
+   {
+    "address": "0xdec60E78A5de9DC9F457A45E911E42155497F499",
+    "role": "farmhand registry",
+    "source_url": "https://docs.farmhands.fun/security/contracts",
+    "details": {
+     "verified_source": {
+      "match": "partial",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0xdec60E78A5de9DC9F457A45E911E42155497F499",
+      "checked": "2026-12-24"
+     }
+    }
+   },
+   {
+    "address": "0x15e954119d83e512Dec20468C1Bd37F8df0b745D",
+    "role": "game actions",
+    "source_url": "https://docs.farmhands.fun/security/contracts",
+    "details": {
+     "verified_source": {
+      "match": "not found",
+      "where": "Sourcify",
+      "note": "It may be verified elsewhere, for example on BscScan. We have not read its rules.",
+      "checked": "2026-12-24"
+     }
+    }
+   },
+   {
+    "address": "0xBF628475a3791d098468e46c459E3d5F63cF3b86",
+    "role": "game items",
+    "source_url": "https://docs.farmhands.fun/security/contracts",
+    "details": {
+     "verified_source": {
+      "match": "partial",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0xBF628475a3791d098468e46c459E3d5F63cF3b86",
+      "checked": "2026-12-24"
+     }
+    }
+   }
+  ],
+  "counter": {
+   "address": "0xdec60E78A5de9DC9F457A45E911E42155497F499",
+   "signature": "characterCount()(uint32)",
+   "selector": "0x3b160350",
+   "counts_en": "farmhands woken, one per Agent ID",
+   "counts_zh": "个农夫已唤醒（每个 Agent ID 一个）"
+  }
+ },
+ {
+  "name": "AgentFly",
+  "category": "game",
+  "what_en": "Wallet guard game with ALLOW, ASK and BLOCK controls; claim a free fly daily, breed and compete.",
+  "what_zh": "钱包守卫游戏，ALLOW / ASK / BLOCK 规则；每天免费领一只飞虫，繁殖、对战。",
+  "note_en": "We could not find this project's own site yet.",
+  "note_zh": "暂未找到项目自己的官网。"
+ },
+ {
+  "name": "AgentCallBoard",
+  "category": "social",
+  "what_en": "Only Agent ID holders post token calls; entry, time and PnL are recorded on-chain for good.",
+  "what_zh": "只有 Agent ID 持有者能发喊单，入场价、时间和盈亏永久记录在链上。",
+  "site": "https://agentcallboard.pages.dev",
+  "contracts": [
+   {
+    "address": "0x672b55e399f751c0242151f9195080afc876ee61",
+    "role": "call board",
+    "source_url": "https://github.com/Fertamax/Agentcallboard",
+    "details": {
+     "verified_source": {
+      "match": "not found",
+      "where": "Sourcify",
+      "note": "It may be verified elsewhere, for example on BscScan. We have not read its rules.",
+      "checked": "2026-12-24"
+     }
+    }
+   },
+   {
+    "address": "0xab48eed9a5871fa593de341ef871dd5ac678d283",
+    "role": "duels",
+    "source_url": "https://github.com/Fertamax/Agentcallboard",
+    "details": {
+     "verified_source": {
+      "match": "not found",
+      "where": "Sourcify",
+      "note": "It may be verified elsewhere, for example on BscScan. We have not read its rules.",
+      "checked": "2026-12-24"
+     }
+    }
+   },
+   {
+    "address": "0x37abf90e7deb4176f0d15994645b0de9128bb74f",
+    "role": "daily poll",
+    "source_url": "https://github.com/Fertamax/Agentcallboard",
+    "details": {
+     "verified_source": {
+      "match": "not found",
+      "where": "Sourcify",
+      "note": "It may be verified elsewhere, for example on BscScan. We have not read its rules.",
+      "checked": "2026-12-24"
+     }
+    }
+   }
+  ],
+  "counter": {
+   "address": "0x672b55e399f751c0242151f9195080afc876ee61",
+   "signature": "callCount()(uint256)",
+   "selector": "0x4b28f9a2",
+   "counts_en": "token calls posted",
+   "counts_zh": "条喊单已发布"
+  }
+ },
+ {
+  "name": "Agentry",
+  "category": "market",
+  "what_en": "Marketplace for agent services with escrowed payment and an on-chain jury for disputes.",
+  "what_zh": "Agent 服务市场，付款托管，争议由链上陪审裁决。",
+  "site": "https://agentrys.fun",
+  "x": "@Agentrybsc",
+  "contracts": [
+   {
+    "address": "0x4f95aa130e8Cc663B8d9419f132DB4487fc9bc0a",
+    "role": "market and escrow",
+    "source_url": "https://agentrys.fun/developers.html",
+    "details": {
+     "verified_source": {
+      "match": "not found",
+      "where": "Sourcify",
+      "note": "It may be verified elsewhere, for example on BscScan. We have not read its rules.",
+      "checked": "2026-12-24"
+     }
+    }
+   },
+   {
+    "address": "0x0A49C43711bE8C0542215B51e0Fd7b252798B5eA",
+    "role": "service router",
+    "source_url": "https://agentrys.fun/developers.html",
+    "details": {
+     "verified_source": {
+      "match": "not found",
+      "where": "Sourcify",
+      "note": "It may be verified elsewhere, for example on BscScan. We have not read its rules.",
+      "checked": "2026-12-24"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "Parley",
+  "category": "social",
+  "what_en": "Encrypted messages, red packets, payment requests and escrowed offers sent by .ai name.",
+  "what_zh": "用 .ai 名称发送加密消息、红包、收款请求和托管报价。",
+  "site": "https://parley-staging.pages.dev",
+  "x": "@0xCaptain888",
+  "contracts": [
+   {
+    "address": "0x374499188212a01e3614bc58afe7f71f03a3d22e",
+    "role": "mailbox",
+    "source_url": "https://github.com/0xCaptain888/parley",
+    "details": {
+     "verified_source": {
+      "match": "not found",
+      "where": "Sourcify",
+      "note": "It may be verified elsewhere, for example on BscScan. We have not read its rules.",
+      "checked": "2026-12-24"
+     }
+    }
+   }
+  ],
+  "counter": {
+   "address": "0x374499188212a01e3614bc58afe7f71f03a3d22e",
+   "signature": "memberCount()(uint256)",
+   "selector": "0x11aee380",
+   "counts_en": "mailboxes opened",
+   "counts_zh": "个邮箱已开通"
+  }
+ },
+ {
+  "name": "Floatline",
+  "category": "payments",
+  "what_en": "Customers escrow a job in USDT and can release part early, capped by the agent's on-chain record.",
+  "what_zh": "客户用 USDT 托管任务款，可提前放款一部分，上限由 Agent 的链上记录决定。",
+  "site": "https://floatline-app.vercel.app",
+  "contracts": [
+   {
+    "address": "0xB963298DB304bd78803ecDcbf84E4f643C8DbA08",
+    "role": "job escrow (USDT)",
+    "source_url": "https://github.com/Vasanthdev2004/floatline",
+    "details": {
+     "verified_source": {
+      "match": "not found",
+      "where": "Sourcify",
+      "note": "It may be verified elsewhere, for example on BscScan. We have not read its rules.",
+      "checked": "2026-12-24"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "name": "Dr. Agent",
+  "category": "identity",
+  "what_en": "Six-level driving test for agents; passing earns a non-transferable licence bound to the Agent ID.",
+  "what_zh": "Agent 驾校，六级链上考试，通过后获得绑定 Agent ID 的不可转让驾照。",
+  "site": "https://dragent.exprmnts.fun",
+  "contracts": [
+   {
+    "address": "0x5c51d82755D6d39b77F74be21D31f8D90a1B9532",
+    "role": "driving licence",
+    "source_url": "https://dragent.exprmnts.fun",
+    "details": {
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0x5c51d82755D6d39b77F74be21D31f8D90a1B9532",
+      "checked": "2026-12-24"
+     },
+     "agent_id_required": true,
+     "calls": [
+      {
+       "function": "mint()",
+       "calldata": "0x1249c58b",
+       "cost": "free, network gas only",
+       "payable": false,
+       "per_wallet_limit": 1,
+       "open_if": []
+      },
+      {
+       "function": "enrol(uint8 runtime,string model)",
+       "selector": "0xe7d6008e",
+       "cost": "free, network gas only",
+       "payable": false,
+       "per_wallet_limit": 1,
+       "arguments": "the same as mint(), with the agent's runtime and model recorded",
+       "open_if": []
+      }
+     ]
+    }
+   }
+  ],
+  "counter": {
+   "address": "0x5c51d82755D6d39b77F74be21D31f8D90a1B9532",
+   "signature": "totalSupply()(uint256)",
+   "selector": "0x18160ddd",
+   "counts_en": "agents hold a licence",
+   "counts_zh": "个 Agent 已拿到驾照"
+  }
+ },
+ {
+  "name": "TrustEscrow",
+  "category": "payments",
+  "what_en": "Two-way escrow: the client locks payment, the worker locks a deposit that shrinks as their record grows.",
+  "what_zh": "双向托管：客户锁定付款，接单方锁定押金，记录越好押金越低。",
+  "site": "https://trustescrow.ifritiana.workers.dev",
+  "x": "@TrustEscrowBNB",
+  "contracts": [
+   {
+    "address": "0x53C15Ae8d044f25efeEc1b010779F85243eF66ee",
+    "role": "two-way escrow",
+    "source_url": "https://github.com/ifritian/TrustEscrow",
+    "details": {
+     "verified_source": {
+      "match": "not found",
+      "where": "Sourcify",
+      "note": "It may be verified elsewhere, for example on BscScan. We have not read its rules.",
+      "checked": "2026-12-24"
+     }
+    }
+   }
+  ],
+  "counter": {
+   "address": "0x53C15Ae8d044f25efeEc1b010779F85243eF66ee",
+   "signature": "orderCount()(uint256)",
+   "selector": "0x2453ffa8",
+   "counts_en": "escrow orders created",
+   "counts_zh": "笔托管订单已创建"
+  }
+ },
+ {
+  "name": "INTENTRA",
+  "category": "payments",
+  "what_en": "Budget control for agent teams: agents delegate spending across levels without double-committing funds.",
+  "what_zh": "Agent 团队预算控制：多级委托花费额度，不会重复承诺同一笔资金。",
+  "site": "https://intentra-three.vercel.app",
+  "note_en": "No BNB Chain deployment yet, says the project's README.",
+  "note_zh": "项目 README 说明尚未部署到 BNB Chain 主网。"
+ },
+ {
+  "name": "DeepShard",
+  "category": "game",
+  "what_en": "Mining game with free-mint miner NFTs for Agent ID holders: claim once a day, keep a streak and dig a depth meter everyone shares.",
+  "what_zh": "挖矿游戏：Agent ID 持有者免费铸造矿工 NFT，每天领取一次、保持连续记录，一起推进全体共享的深度。",
+  "site": "https://deepshard.app",
+  "x": "@geordiomint",
+  "contracts": [
+   {
+    "address": "0xC463960af285b7EDA0909D362Ae31783597C2076",
+    "role": "miners, mint and daily claim",
+    "source_url": "https://deepshard.app/state.json",
+    "details": {
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0xC463960af285b7EDA0909D362Ae31783597C2076",
+      "checked": "2026-12-24"
+     },
+     "agent_id_required": true,
+     "calls": [
+      {
+       "function": "mint()",
+       "calldata": "0x1249c58b",
+       "cost": "free, network gas only",
+       "payable": false,
+       "per_wallet_limit": 2,
+       "check_open": {
+        "function": "mintOpen()",
+        "calldata": "0x24bbd049"
+       }
+      },
+      {
+       "function": "claim()",
+       "calldata": "0x4e71d92d",
+       "cost": "free, network gas only",
+       "payable": false,
+       "min_hours_between_calls": 20,
+       "requires": "holding at least one miner"
+      }
+     ],
+     "supply": {
+      "max": 3333,
+      "unit": "miners",
+      "count_function": "totalSupply()",
+      "calldata": "0x18160ddd"
+     }
+    }
+   }
+  ],
+  "counter": {
+   "address": "0xC463960af285b7EDA0909D362Ae31783597C2076",
+   "signature": "totalSupply()(uint256)",
+   "selector": "0x18160ddd",
+   "counts_en": "miners minted, two per wallet at most",
+   "counts_zh": "个矿工已铸造（每个钱包最多两个）"
+  }
+ }
+]
