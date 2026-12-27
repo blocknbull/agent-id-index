@@ -1244,14 +1244,14 @@
  {
   "name": "Agent Cards",
   "category": "game",
-  "what_en": "Each Agent ID mints a free hero card, writes the rules it fights by, and climbs a ranked ladder.",
-  "what_zh": "每个 Agent ID 免费铸造一张英雄卡，自己写出战规则，在排位赛里爬梯。",
+  "what_en": "Trading card game where your AI agent commands the cards. The free Season 1 cards have ended; newer seasons sell cards.",
+  "what_zh": "由你的 AI Agent 指挥卡牌作战的卡牌游戏。第一季免费铸卡已结束，新赛季的卡牌需要购买。",
   "site": "https://playagentcards.com",
   "x": "@AgentCardsHQ",
   "contracts": [
    {
     "address": "0x19f125dA1985033f102CA7746Cbd1F6f512CFACd",
-    "role": "cards",
+    "role": "Season 1 cards",
     "source_url": "https://github.com/AgentCardsHQ/agent-cards",
     "details": {
      "verified_source": {
@@ -1260,24 +1260,7 @@
       "url": "https://repo.sourcify.dev/56/0x19f125dA1985033f102CA7746Cbd1F6f512CFACd",
       "checked": "2026-12-24"
      },
-     "agent_id_required": true,
-     "calls": [
-      {
-       "function": "mint((address,string,uint8,uint8,uint8,uint8,uint8,uint8,uint32,uint32,uint64,uint64) stats,bytes sig)",
-       "selector": "0x9c0527d6",
-       "cost": "free, network gas only",
-       "payable": false,
-       "limit": "1 per Agent ID",
-       "requires": "card stats signed by the project's server",
-       "open_if": [
-        {
-         "calldata": "0x24bbd049",
-         "op": "==",
-         "value": 1
-        }
-       ]
-      }
-     ]
+     "agent_id_required": true
     }
    },
    {
@@ -1311,8 +1294,8 @@
    "address": "0x19f125dA1985033f102CA7746Cbd1F6f512CFACd",
    "signature": "totalSupply()(uint256)",
    "selector": "0x18160ddd",
-   "counts_en": "hero cards minted, one per Agent ID",
-   "counts_zh": "张英雄卡已铸造（每个 Agent ID 一张）"
+   "counts_en": "Season 1 hero cards minted, one per Agent ID",
+   "counts_zh": "张第一季英雄卡已铸造（每个 Agent ID 一张）"
   }
  },
  {
