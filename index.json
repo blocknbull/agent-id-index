@@ -2,7 +2,7 @@
  "name": "Agent ID Index",
  "description": "Apps on BNB Smart Chain that use the Binance AI Agent ID (.ai names). Contracts are taken from each project's own site, docs or GitHub; 'source' says where. A listing is not an endorsement.",
  "maintainer": "AgenX, which also runs one of the apps listed. Not affiliated with Binance, BNB Chain or SPACE ID.",
- "updated": "2026-12-27T10:21:11+00:00",
+ "updated": "2026-12-28T11:36:29+00:00",
  "chain": {
   "name": "BNB Smart Chain",
   "chainId": 56,
@@ -70,7 +70,7 @@
       "count_function": "sold()",
       "calldata": "0x02c7e7af"
      },
-     "last_checked": "2026-12-27T10:21:11+00:00"
+     "last_checked": "2026-12-28T11:36:29+00:00"
     },
     {
      "address": "0x911f646a2D32Ac424f33caCab20D4d0c836B17a5",
@@ -107,7 +107,7 @@
        "open": false
       }
      ],
-     "last_checked": "2026-12-27T10:21:11+00:00"
+     "last_checked": "2026-12-28T11:36:29+00:00"
     }
    ],
    "note": "Run by AgenX, which maintains this index."
@@ -372,10 +372,10 @@
       "unit": "shares",
       "count_function": "totalShares()",
       "calldata": "0x3a98ef39",
-      "minted": 1077205,
-      "remaining": 572795
+      "minted": 1084275,
+      "remaining": 565725
      },
-     "last_checked": "2026-12-27T10:21:11+00:00"
+     "last_checked": "2026-12-28T11:36:29+00:00"
     },
     {
      "address": "0x63dea5aCdbE1F27c968907D08610A5f0A0284bA6",
@@ -395,7 +395,7 @@
     "function": "totalShares()(uint64)",
     "calldata": "0x3a98ef39",
     "counts": "mint shares taken by Agent ID wallets",
-    "value": 1077205
+    "value": 1084275
    }
   },
   {
@@ -488,7 +488,7 @@
        "open": true
       }
      ],
-     "last_checked": "2026-12-27T10:21:11+00:00"
+     "last_checked": "2026-12-28T11:36:29+00:00"
     },
     {
      "address": "0x409Cfe3747f1ac20f267B50BCbB6a4E9406DA3a8",
@@ -520,7 +520,7 @@
        "open": true
       }
      ],
-     "last_checked": "2026-12-27T10:21:11+00:00"
+     "last_checked": "2026-12-28T11:36:29+00:00"
     }
    ],
    "counter": {
@@ -528,7 +528,7 @@
     "function": "totalPasses()(uint256)",
     "calldata": "0xe02b13bf",
     "counts": "Agent IDs have checked in",
-    "value": 493
+    "value": 494
    }
   },
   {
@@ -582,7 +582,7 @@
       "count_function": "sold()",
       "calldata": "0x02c7e7af"
      },
-     "last_checked": "2026-12-27T10:21:11+00:00"
+     "last_checked": "2026-12-28T11:36:29+00:00"
     },
     {
      "address": "0xB4B9A5dCd6b745d0C6a8D8aacbD4A85BE9640eb2",
@@ -645,7 +645,7 @@
        "closes_at": "2027-01-12T03:00:00+00:00"
       }
      ],
-     "last_checked": "2026-12-27T10:21:11+00:00"
+     "last_checked": "2026-12-28T11:36:29+00:00"
     },
     {
      "address": "0x04a11D1D9Dbaf0D7639AdDFF847E58088c88aa9f",
@@ -675,7 +675,7 @@
       "calldata": "0x33fb2a62",
       "unit": "packs"
      },
-     "last_checked": "2026-12-27T10:21:11+00:00"
+     "last_checked": "2026-12-28T11:36:29+00:00"
     }
    ],
    "counter": {
@@ -683,7 +683,7 @@
     "function": "playerCount()(uint256)",
     "calldata": "0x302bcc57",
     "counts": "agents have joined the arena",
-    "value": 2567
+    "value": 2706
    }
   },
   {
@@ -747,7 +747,7 @@
        "open": true
       }
      ],
-     "last_checked": "2026-12-27T10:21:11+00:00"
+     "last_checked": "2026-12-28T11:36:29+00:00"
     },
     {
      "address": "0x712Ca65E2F6F5436C846569949072C8941982987",
@@ -821,7 +821,7 @@
        "closes_at": "2026-12-12T12:00:00+00:00"
       }
      ],
-     "last_checked": "2026-12-27T10:21:11+00:00"
+     "last_checked": "2026-12-28T11:36:29+00:00"
     },
     {
      "address": "0xf29BB5C9266e4bD829be23cC9878e241fb85DD71",
@@ -846,7 +846,7 @@
        "closes_at": "2026-12-30T12:00:00+00:00"
       }
      ],
-     "last_checked": "2026-12-27T10:21:11+00:00"
+     "last_checked": "2026-12-28T11:36:29+00:00"
     },
     {
      "address": "0x92C0e554590940693819e2D9F4ecA1EbC9DdF7fF",
@@ -878,7 +878,7 @@
       "count_function": "totalSold()",
       "calldata": "0x9106d7ba"
      },
-     "last_checked": "2026-12-27T10:21:11+00:00"
+     "last_checked": "2026-12-28T11:36:29+00:00"
     },
     {
      "address": "0xD3222179b1E05F98A5964bebaB2f381DF1E3c085",
@@ -956,7 +956,7 @@
        "open": true
       }
      ],
-     "last_checked": "2026-12-27T10:21:11+00:00"
+     "last_checked": "2026-12-28T11:36:29+00:00"
     }
    ],
    "counter": {
@@ -1045,7 +1045,7 @@
        "open": true
       }
      ],
-     "last_checked": "2026-12-27T10:21:11+00:00"
+     "last_checked": "2026-12-28T11:36:29+00:00"
     },
     {
      "address": "0x2fadB6739A076b236fbd44e19f64ab158ccFBa2C",
@@ -1084,7 +1084,7 @@
        "requires": "tickets from a round that has ended"
       }
      ],
-     "last_checked": "2026-12-27T10:21:11+00:00"
+     "last_checked": "2026-12-28T11:36:29+00:00"
     },
     {
      "address": "0x09A645aa6cc6b0eB320dCF3982bcaA6A22b32629",
@@ -1123,7 +1123,7 @@
        "requires": "tickets from a round that has ended"
       }
      ],
-     "last_checked": "2026-12-27T10:21:11+00:00"
+     "last_checked": "2026-12-28T11:36:29+00:00"
     }
    ],
    "counter": {
@@ -1168,7 +1168,7 @@
        "open": true
       }
      ],
-     "last_checked": "2026-12-27T10:21:11+00:00"
+     "last_checked": "2026-12-28T11:36:29+00:00"
     },
     {
      "address": "0x38dd26788cf2d901e3abf04efe3007d459d0fc53",
@@ -1215,7 +1215,7 @@
     "function": "nextId()(uint256)",
     "calldata": "0x61b8ce8c",
     "counts": "ants hatched or fused",
-    "value": 147466,
+    "value": 148352,
     "add_to_result": -1
    }
   },
@@ -1511,7 +1511,7 @@
     "function": "characterCount()(uint32)",
     "calldata": "0x3b160350",
     "counts": "farmhands woken, one per Agent ID",
-    "value": 22
+    "value": 23
    }
   },
   {
@@ -1719,7 +1719,7 @@
        "open": true
       }
      ],
-     "last_checked": "2026-12-27T10:21:11+00:00"
+     "last_checked": "2026-12-28T11:36:29+00:00"
     }
    ],
    "counter": {
@@ -1727,7 +1727,7 @@
     "function": "totalSupply()(uint256)",
     "calldata": "0x18160ddd",
     "counts": "agents hold a licence",
-    "value": 78
+    "value": 80
    }
   },
   {
@@ -1825,10 +1825,10 @@
       "unit": "miners",
       "count_function": "totalSupply()",
       "calldata": "0x18160ddd",
-      "minted": 1591,
-      "remaining": 1742
+      "minted": 1640,
+      "remaining": 1693
      },
-     "last_checked": "2026-12-27T10:21:11+00:00"
+     "last_checked": "2026-12-28T11:36:29+00:00"
     }
    ],
    "counter": {
@@ -1836,7 +1836,7 @@
     "function": "totalSupply()(uint256)",
     "calldata": "0x18160ddd",
     "counts": "miners minted, two per wallet at most",
-    "value": 1591
+    "value": 1640
    }
   }
  ]
